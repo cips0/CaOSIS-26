@@ -1,0 +1,506 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Struktur Kepengurusan CaOSIS Angkatan 2026</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f7f6fb;
+    color: #29263b;
+}
+
+header {
+    background: linear-gradient(135deg, #164B91, #4388D5);
+    color: white;
+    padding: 30px 20px;
+}
+
+.header-content {
+    max-width: 1000px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.logo {
+    width: 115px;
+    height: 115px;
+    object-fit: contain;
+}
+
+.header-title {
+    text-align: center;
+}
+header h1 {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+header p {
+    font-size: 19px;
+    opacity: .9;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+.section-title {
+    text-align: center;
+    margin: 25px 0;
+}
+
+.section-title h2 {
+    font-size: 25px;
+    color: #6359a5;
+}
+
+.section-title p {
+    color: #888;
+    margin-top: 7px;
+}
+
+.leaders {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.members {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px #29263b12;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px #8178C533;
+}
+
+.card img {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #e9e5fa;
+    margin-bottom: 13px;
+    border: 4px solid #eeeafd;
+}
+
+.card h3 {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.card span {
+    font-size: 13px;
+    color: #8178C5;
+    font-weight: 600;
+}
+
+footer {
+    text-align: center;
+    background: #29263b;
+    color: white;
+    padding: 25px;
+    margin-top: 40px;
+    font-size: 13px;
+}
+
+@media(max-width: 700px) {
+    .leaders {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .members {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+}
+
+@media(max-width: 380px) {
+    .leaders {
+        grid-template-columns: 1fr;
+    }
+}
+header .header-content img.logo {
+    display: block !important;
+    width: 130px !important;
+    height: 130px !important;
+    object-fit: contain;
+    opacity: 1 !important;
+    visibility: visible !important;
+    flex-shrink: 0;
+}
+/* Tampilan Ketua dan Wakil Ketua */
+.leaders {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 750px;
+    gap: 30px;
+}
+
+.leaders .card {
+    padding: 28px 18px;
+    border-radius: 20px;
+}
+
+.leaders .card img {
+    width: 150px;
+    height: 150px;
+}
+
+.leaders .card h3 {
+    font-size: 19px;
+}
+
+.leaders .card span {
+    font-size: 15px;
+}
+
+@media (max-width: 500px) {
+    .leaders {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+
+<header>
+    <div class="header-content">
+        <img src="images/logo-sekolah.png.png"
+             alt="Logo Sekolah"
+             class="logo">
+
+        <div class="header-title">
+            <h1>Struktur Kepengurusan</h1>
+            <p>CaOSIS Angkatan 2026</p>
+            
+        </div>
+
+        <img src="images/logo-osis.png.PNG"
+             alt="Logo OSIS"
+             class="logo">
+    </div>
+</header>
+
+
+<main class="container">
+
+    <div class="section-title">
+        <h2>Pengurus Inti</h2>
+    </div>
+
+    <div class="leaders" id="leaders"></div>
+
+    <div class="section-title">
+        <h2>Anggota Kepengurusan</h2>
+        <p>Seluruh anggota CaOSIS Angkatan 2026</p>
+    </div>
+
+    <div class="members" id="members"></div>
+
+</main>
+
+<footer>
+    © 2026 OSIS SMK Negeri 4 Jakarta
+</footer>
+
+<script>
+const pengurusInti = [
+    {
+        nama: "Hikmal Putra Susanto",
+        jabatan: "Ketua Angkatan",
+        foto: "foto/ketua.png"
+    },
+    {
+        nama: "Aurel Afifatul Fauziah",
+        jabatan: "Wakil Ketua Angkatan",
+        foto: "foto/wakil.png"
+    },
+    {
+        nama: "Aldiano Putra Pangestu",
+        jabatan: "Sekretaris I",
+        foto: "foto/sekretaris I.png"
+    },
+    {
+        nama: "Astri Kartika",
+        jabatan: "Sekretaris II",
+        foto: "foto/sekretaris II.png"
+    },
+    {
+        nama: "Naufal Hasby Sya'ban",
+        jabatan: "Bendahara I",
+        foto: "foto/bendahara I.png"
+    },
+    {
+        nama: "Shaka Nixie Agustina",
+        jabatan: "Bendahara II",
+        foto: "foto/bendahara II.png"
+    }
+];
+
+const anggota = [
+    {
+        nama: "Adwa Maulana Zayani",
+        jabatan: "Anggota",
+        foto: "foto/anggota1.png"
+    },
+    {
+        nama: "Adzniannisa Aziziyah",
+        jabatan: "Anggota",
+        foto: "foto/anggota2.png"
+    },
+    {
+        nama: "Ahnaf Naufal",
+        jabatan: "Anggota",
+        foto: "foto/anggota3.png"
+    },
+    {
+        nama: "Aira Putri Helmita",
+        jabatan: "Anggota",
+        foto: "foto/anggota4.png"
+    },
+    {
+        nama: "Aisyah Zuliana",
+        jabatan: "Anggota",
+        foto: "foto/anggota5.png"
+    },
+    {
+        nama: "Alysa Putri Marsaina",
+        jabatan: "Anggota",
+        foto: "foto/anggota6.png"
+    },
+    {
+        nama: "Andin Wulandari",
+        jabatan: "Anggota",
+        foto: "foto/anggota7.png"
+    },
+    {
+        nama: "Aprillia Zahra",
+        jabatan: "Anggota",
+        foto: "foto/anggota8.png"
+    },
+    {
+        nama: "Arga Khoirul Mustaqim",
+        jabatan: "Anggota",
+        foto: "foto/anggota9.png"
+    },
+    {
+        nama: "Asraf Qori Khairullah",
+        jabatan: "Anggota",
+        foto: "foto/anggota10.png"
+    },
+    {
+        nama: "Atifah Diani Putri",
+        jabatan: "Anggota",
+        foto: "foto/anggota11.png"
+    },
+    {
+        nama: "Bima Cahya Ramadhan",
+        jabatan: "Anggota",
+        foto: "foto/anggota12.png"
+    },
+    {
+        nama: "Cinta Khairani",
+        jabatan: "Anggota",
+        foto: "foto/anggota13.png"
+    },
+    {
+        nama: "Fitria Ramadhani",
+        jabatan: "Anggota",
+        foto: "foto/anggota14.png"
+    },
+    {
+        nama: "Galih Alpa Qian Syah",
+        jabatan: "Anggota",
+        foto: "foto/anggota15.png"
+    },
+    {
+        nama: "Maura Nadhiesya Putri",
+        jabatan: "Anggota",
+        foto: "foto/anggota16.png"
+    },
+    {
+        nama: "Meyshintan",
+        jabatan: "Anggota",
+        foto: "foto/anggota17.png"
+    },
+    {
+        nama: "Muhammad Syahban Mubaroq",
+        jabatan: "Anggota",
+        foto: "foto/anggota18.png"
+    },
+    {
+        nama: "Muhammad Ayyada Syarhan Hermawan",
+        jabatan: "Anggota",
+        foto: "foto/anggota19.png"
+    },
+    {
+        nama: "Muhammad Fauzan",
+        jabatan: "Anggota",
+        foto: "foto/anggota20.png"
+    },
+    {
+        nama: "Muhammad Nashwan Fritzi Ichwansyah",
+        jabatan: "Anggota",
+        foto: "foto/anggota21.png"
+    },
+    {
+        nama: "Nabilah Ramadhani Putri",
+        jabatan: "Anggota",
+        foto: "foto/anggota22.png"
+    },
+    {
+        nama: "Nadia Almira",
+        jabatan: "Anggota",
+        foto: "foto/anggota23.png"
+    },
+    {
+        nama: "Nadya Shafira Setyansyah",
+        jabatan: "Anggota",
+        foto: "foto/anggota24.png"
+    },
+    {
+        nama: "Naufal Hasby Sya'ban",
+        jabatan: "Anggota",
+        foto: "foto/anggota25.png"
+    },
+    {
+        nama: "Nazwa Shafiyyah Maharani",
+        jabatan: "Anggota",
+        foto: "foto/anggota26.png"
+    },
+    {
+        nama: "Nur Tiara",
+        jabatan: "Anggota",
+        foto: "foto/anggota27.png"
+    },
+    {
+        nama: "Nurul Syafa Anggraini",
+        jabatan: "Anggota",
+        foto: "foto/anggota28.png"
+    },
+    {
+        nama: "Putri Nurhidayati",
+        jabatan: "Anggota",
+        foto: "foto/anggota29.png"
+    },
+    {
+        nama: "Raihan Adina Putra",
+        jabatan: "Anggota",
+        foto: "foto/anggota30.png"
+    },
+    {
+        nama: "Rasya Bagas Ardi Prastyo",
+        jabatan: "Anggota",
+        foto: "foto/anggota31.png"
+    },
+    {
+        nama: "Rava Dwi Saputro",
+        jabatan: "Anggota",
+        foto: "foto/anggota32.png"
+    },
+    {
+        nama: "Rezky Aditya Ramadillah",
+        jabatan: "Anggota",
+        foto: "foto/anggota33.png"
+    },
+    {
+        nama: "Rifqah Salmaa",
+        jabatan: "Anggota",
+        foto: "foto/anggota34.png"
+    },
+    {
+        nama: "Sayeri Carisa Muri Wardani",
+        jabatan: "Anggota",
+        foto: "foto/anggota35.png"
+    },
+    {
+        nama: "Septian Gilang Ramadhan",
+        jabatan: "Anggota",
+        foto: "foto/anggota36.png"
+    },
+    {
+        nama: "Syavina Yesira Rizka Bahrillah",
+        jabatan: "Anggota",
+        foto: "foto/anggota37.png"
+    },
+    {
+        nama: "Syifa Fahrani",
+        jabatan: "Anggota",
+        foto: "foto/anggota38.png"
+    },
+    {
+        nama: "Tasya Nur Fadhilah",
+        jabatan: "Anggota",
+        foto: "foto/anggota39.png"
+    },
+    {
+        nama: "Tiara Regina Putri",
+        jabatan: "Anggota",
+        foto: "foto/anggota40.png"
+    },
+    {
+        nama: "Vio Fanesya",
+        jabatan: "Anggota",
+        foto: "foto/anggota41.png"
+    },
+    {
+        nama: "Yuanita Salwa Savana",
+        jabatan: "Anggota",
+        foto: "foto/anggota42.png"
+    },
+];
+
+function buatKartu(data) {
+    return data.map(orang => `
+        <div class="card">
+            <img src="${orang.foto}"
+                 alt="${orang.nama}"
+                 onerror="this.style.visibility='hidden'">
+            <h3>${orang.nama}</h3>
+            <span>${orang.jabatan}</span>
+        </div>
+    `).join("");
+}
+
+document.getElementById("leaders").innerHTML =
+    buatKartu(pengurusInti);
+
+document.getElementById("members").innerHTML =
+    buatKartu(anggota);
+</script>
+
+</body>
+</html>
