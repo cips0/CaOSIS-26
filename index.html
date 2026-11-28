@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Struktur Kepengurusan CaOSIS Angkatan 2026</title>
 
+
 <style>
 * {
     margin: 0;
@@ -31,28 +32,44 @@ header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 15px;
+    gap: 20px;
 }
 
 .logo {
-    width: 115px;
-    height: 115px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+}
+
+.logo-sekolah {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+.logo-osis {
+    width: 100px;
+    height: 100px;
     object-fit: contain;
 }
 
 .header-title {
     text-align: center;
+    flex: 1;
+    min-width: 0;
 }
+
 header h1 {
+    font-family: 'Playfair Display', serif;
     font-size: 42px;
     margin-bottom: 12px;
 }
 
 header p {
+    font-family: 'Playfair Display', serif;
     font-size: 19px;
     opacity: .9;
 }
-
 .container {
     max-width: 1100px;
     margin: auto;
@@ -76,9 +93,9 @@ header p {
 
 .leaders {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    max-width: 850px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    max-width: 750px;
     margin: auto;
 }
 
@@ -123,50 +140,6 @@ header p {
     font-weight: 600;
 }
 
-footer {
-    text-align: center;
-    background: #29263b;
-    color: white;
-    padding: 25px;
-    margin-top: 40px;
-    font-size: 13px;
-}
-
-@media(max-width: 700px) {
-    .leaders {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .members {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    header h1 {
-        font-size: 25px;
-    }
-}
-
-@media(max-width: 380px) {
-    .leaders {
-        grid-template-columns: 1fr;
-    }
-}
-header .header-content img.logo {
-    display: block !important;
-    width: 130px !important;
-    height: 130px !important;
-    object-fit: contain;
-    opacity: 1 !important;
-    visibility: visible !important;
-    flex-shrink: 0;
-}
-/* Tampilan Ketua dan Wakil Ketua */
-.leaders {
-    grid-template-columns: repeat(2, 1fr);
-    max-width: 750px;
-    gap: 30px;
-}
-
 .leaders .card {
     padding: 28px 18px;
     border-radius: 20px;
@@ -185,34 +158,106 @@ header .header-content img.logo {
     font-size: 15px;
 }
 
-@media (max-width: 500px) {
+footer {
+    text-align: center;
+    background: #29263b;
+    color: white;
+    padding: 25px;
+    margin-top: 40px;
+    font-size: 13px;
+}
+
+/* Tampilan HP */
+@media (max-width: 700px) {
+    header {
+        padding: 22px 10px;
+    }
+
+    .header-content {
+        gap: 5px;
+    }
+
+    .logo-sekolah {
+        width: 90px;
+        height: 90px;
+    }
+
+    .logo-osis {
+        width: 65px;
+        height: 65px;
+    }
+
+    .header-title h1 {
+        font-size: 20px;
+        margin-bottom: 8px;
+    }
+
+    .header-title p {
+        font-size: 12px;
+    }
+
+    .leaders {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .members {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .leaders .card img {
+        width: 110px;
+        height: 110px;
+    }
+}
+
+/* HP layar kecil */
+@media (max-width: 380px) {
     .leaders {
         grid-template-columns: 1fr;
     }
+
+    .logo-sekolah {
+        width: 75px;
+        height: 75px;
+    }
+
+    .logo-osis {
+        width: 75px;
+        height: 75px;
+    }
+
+    .header-title h1 {
+        font-size: 17px;
+    }
 }
 </style>
+
 </head>
 
 <body>
 
 
+
 <header>
     <div class="header-content">
+
         <img src="images/logo-sekolah.png.png"
              alt="Logo Sekolah"
-             class="logo">
+             class="logo logo-sekolah">
 
         <div class="header-title">
             <h1>Struktur Kepengurusan</h1>
             <p>CaOSIS Angkatan 2026</p>
-            
         </div>
 
         <img src="images/logo-osis.png.PNG"
              alt="Logo OSIS"
-             class="logo">
+             class="logo logo-osis">
+
     </div>
 </header>
+
 
 
 <main class="container">
